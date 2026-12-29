@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuySphere - Your World of Shopping</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f3f6;
+}
+
+/* HEADER */
+header {
+    background: #131921;
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff9900;
+}
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 550px;
+}
+
+.search input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    outline: none;
+}
+
+.search button {
+    padding: 12px 20px;
+    background: #febd69;
+    border: none;
+    cursor: pointer;
+}
+
+.cart-btn {
+    background: #ff9900;
+    padding: 12px 18px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+/* NAVIGATION */
+nav {
+    background: #232f3e;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+}
+
+/* BANNER */
+.banner {
+    background: linear-gradient(120deg, #2874f0, #172b70);
+    color: white;
+    text-align: center;
+    padding: 55px 15px;
+}
+
+.banner h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.banner p {
+    font-size: 18px;
+}
+
+/* PRODUCTS */
+.container {
+    padding: 30px 5%;
+}
+
+.container h2 {
+    margin-bottom: 25px;
+    color: #222;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #ccc;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+.product h3 {
+    margin: 12px 0;
+}
+
+.product p {
+    color: #666;
+}
+
+.price {
+    color: #2874f0;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.product button {
+    background: #ff9900;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* SHOPPING CART */
+.cart-section {
+    background: white;
+    margin: 25px 5%;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.cart-section h2 {
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+    flex-wrap: wrap;
+}
+
+.cart-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.cart-item button {
+    padding: 7px 12px;
+    cursor: pointer;
+}
+
+.total {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 23px;
+    font-weight: bold;
+    color: #2874f0;
+}
+
+/* FOOTER */
+footer {
+    background: #131921;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 5px;
+        display: inline-block;
+    }
+
+    .banner h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+
+    <div class="logo">BuySphere</div>
+
+    <div class="search">
+        <input type="text" id="searchInput"
+        placeholder="Search your favourite products..."
+        oninput="searchProducts()">
+
+        <button onclick="searchProducts()">Search</button>
+    </div>
+
+    <button class="cart-btn" onclick="showCart()">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </button>
+
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#cart">My Cart</a>
+</nav>
+
+<!-- BANNER -->
+<section class="banner" id="home">
+
+    <h1>Welcome to BuySphere!</h1>
+
+    <p>Your World of Shopping – Everything You Need in One Place.</p>
+
+</section>
+
+<!-- PRODUCTS -->
+<section class="container" id="products">
+
+    <h2>Explore Our Products</h2>
+
+    <div class="products" id="productList">
+
+        <div class="product" data-name="Headphones">
+
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400">
+
+            <h3>Wireless Headphones</h3>
+
+            <p>Premium Sound Quality</p>
+
+            <div class="price">₹1,499</div>
+
+            <button onclick="addToCart(0)">Add to Cart</button>
+
+        </div>
+
+        <div class="product" data-name="Smart Watch">
+
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400">
+
+            <h3>Smart Watch</h3>
+
+            <p>Stylish Smart Watch</p>
+
+            <div class="price">₹2,499</div>
+
+            <button onclick="addToCart(1)">Add to Cart</button>
+
+        </div>
+
+        <div class="product" data-name="Shoes">
+
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400">
+
+            <h3>Sports Shoes</h3>
+
+            <p>Comfortable Running Shoes</p>
+
+            <div class="price">₹1,999</div>
+
+            <button onclick="addToCart(2)">Add to Cart</button>
+
+        </div>
+
+        <div class="product" data-name="Camera">
+
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400">
+
+            <h3>Digital Camera</h3>
+
+            <p>Capture Your Memories</p>
+
+            <div class="price">₹15,999</div>
+
+            <button onclick="addToCart(3)">Add to Cart</button>
+
+        </div>
+
+        <div class="product" data-name="Laptop">
+
+            <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400">
+
+            <h3>Laptop</h3>
+
+            <p>High Performance Laptop</p>
+
+            <div class="price">₹45,999</div>
+
+            <button onclick="addToCart(4)">Add to Cart</button>
+
+        </div>
+
+        <div class="product" data-name="Mobile Phone">
+
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400">
+
+            <h3>Smartphone</h3>
+
+            <p>Latest Smartphone</p>
+
+            <div class="price">₹18,999</div>
+
+            <button onclick="addToCart(5)">Add to Cart</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CART SECTION -->
+<section class="cart-section" id="cart">
+
+    <h2>🛒 My Shopping Cart</h2>
+
+    <div id="cartItems">
+        <p>Your cart is empty!</p>
+    </div>
+
+    <div class="total">
+        Total: ₹<span id="total">0</span>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>BuySphere</h3>
+
+    <p>Your World of Shopping!</p>
+
+    <p>© 2026 BuySphere. All Rights Reserved.</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+const products = [
+
+    {
+        name: "Wireless Headphones",
+        price: 1499,
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"
+    },
+
+    {
+        name: "Smart Watch",
+        price: 2499,
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"
+    },
+
+    {
+        name: "Sports Shoes",
+        price: 1999,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"
+    },
+
+    {
+        name: "Digital Camera",
+        price: 15999,
+        image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400"
+    },
+
+    {
+        name: "Laptop",
+        price: 45999,
+        image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400"
+    },
+
+    {
+        name: "Smartphone",
+        price: 18999,
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"
+    }
+
+];
+
+let cart = [];
+
+// ADD TO CART
+function addToCart(index) {
+
+    let item = cart.find(p => p.index === index);
+
+    if(item) {
+        item.quantity++;
+    } else {
+        cart.push({
+            ...products[index],
+            index: index,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+
+}
+
+// UPDATE CART
+function updateCart() {
+
+    let cartItems = document.getElementById("cartItems");
+
+    let total = 0;
+    let count = 0;
+
+    cartItems.innerHTML = "";
+
+    if(cart.length === 0) {
+        cartItems.innerHTML = "<p>Your cart is empty!</p>";
+    }
+
+    cart.forEach((item, index) => {
+
+        total += item.price * item.quantity;
+
+        count += item.quantity;
+
+        cartItems.innerHTML += `
+
+        <div class="cart-item">
+
+            <img src="${item.image}" alt="${item.name}">
+
+            <span>${item.name}</span>
+
+            <span>₹${item.price}</span>
+
+            <button onclick="changeQuantity(${index}, -1)">−</button>
+
+            <span>${item.quantity}</span>
+
+            <button onclick="changeQuantity(${index}, 1)">+</button>
+
+            <button onclick="removeItem(${index})">Remove</button>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("total").innerText = total;
+
+    document.getElementById("cartCount").innerText = count;
+
+}
+
+// CHANGE QUANTITY
+function changeQuantity(index, amount) {
+
+    cart[index].quantity += amount;
+
+    if(cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+
+}
+
+// REMOVE PRODUCT
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+
+}
+
+// SEARCH PRODUCTS
+function searchProducts() {
+
+    let search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    let items = document.querySelectorAll(".product");
+
+    items.forEach(item => {
+
+        let name = item.dataset.name.toLowerCase();
+
+        item.style.display = name.includes(search)
+            ? "block" : "none";
+
+    });
+
+}
+
+// SHOW CART
+function showCart() {
+
+    document.getElementById("cart").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+</html>
